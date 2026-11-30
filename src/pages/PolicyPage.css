@@ -1,0 +1,93 @@
+
+.policy-page {
+  max-width: 1920px;
+  margin: 0 auto;
+}
+
+.policy-header {
+  text-align: center;
+  padding: 65px 24px 40px;
+}
+
+.policy-eyebrow {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.policy-header h1 {
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.15;
+  margin: 18px 0;
+}
+
+.policy-header p {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-style: italic;
+}
+
+.policy-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--brass);
+  margin-top: 25px;
+}
+
+.policy-ornament span {
+  width: 65px;
+  height: 1px;
+  background: var(--brass);
+}
+
+.policy-content {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 10px 25px 75px;
+}
+
+.policy-content section {
+  margin-bottom: 32px;
+}
+
+.policy-content h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.policy-content p {
+  font-size: 13px;
+  line-height: 2;
+}
+
+.policy-contact {
+  text-align: center;
+  margin-top: 45px;
+}
+
+.policy-contact-button {
+  display: inline-block;
+  padding: 18px 30px;
+  background: var(--brand);
+  color: var(--background);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: background 0.3s ease;
+}
+
+.policy-contact-button:hover {
+  background: #62564A;
+}
+
+@media (max-width: 600px) {
+  .policy-header {
+    padding-top: 40px;
+  }
+
+  .policy-header p {
+    font-size: 22px;
+  }
+}
