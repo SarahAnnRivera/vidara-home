@@ -1,6 +1,7 @@
 
-export const contactEmail =
-  'wealthynomadstrategies@gmail.com';
+export const contactEmail = 'contact@vidarahome.com';
+
+export const partnershipEmail = 'partnerships@vidarahome.com';
 
 export const policies = [
   {

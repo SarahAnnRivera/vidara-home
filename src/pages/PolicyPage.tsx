@@ -1,6 +1,10 @@
 
 import { Link, useParams } from 'react-router-dom';
-import { getPolicyById, contactEmail,} from '../data/Policies';
+import {
+  getPolicyById,
+  contactEmail,
+  partnershipEmail
+} from '../data/Policies';
 import Footer from '../components/Footer';
 import './PolicyPage.css';
 
@@ -56,7 +60,7 @@ export default function PolicyPage() {
         <div className="policy-contact">
           <a
             className="policy-contact-button"
-            href={`mailto:${contactEmail}?subject=${
+            href={`mailto:${isPartnership ? partnershipEmail : contactEmail}?subject=${
               encodeURIComponent(
                 isPartnership
                   ? 'VIDARA Partnership Inquiry'
