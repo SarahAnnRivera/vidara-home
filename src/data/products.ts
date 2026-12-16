@@ -66,7 +66,7 @@ export const products: Product[] = [
   "category": "PERGOLAS",
   "name": "Hansø PRO+ Manual Pergola",
   "manufacturer": "Hansø Home",
-  "price": "From $3,060",
+  "price": "See manufacturer pricing",
   "description": "A refined aluminum pergola with a hand-operated louvered roof, designed to bring adjustable shade and architectural definition to outdoor living spaces.",
   "images": [
     "https://cdn.shopify.com/s/files/1/0605/1810/5319/files/Pro-new-1.webp?v=1781668840",
@@ -394,7 +394,7 @@ export const products: Product[] = [
     },
     {
       label: "Assembly",
-      value: "Approximately 5 hours with 2–3 people"
+      value: "Approximately 6–8 hours with 2 people"
     }
   ],
 
