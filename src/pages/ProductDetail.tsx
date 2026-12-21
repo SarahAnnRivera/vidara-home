@@ -92,7 +92,11 @@ function ProductContent({
   const [activeImage, setActiveImage] = useState(0);
 
   const orderUrl =
-    product.affiliateProductUrl || product.manufacturerUrl;
+  product.affiliateProductUrl ||
+  product.affiliateUrl ||
+  product.manufacturerUrl;
+
+const isAmazon = product.price === 'Check price on Amazon';
 
   const relatedProducts = getProductsByCollection(
     product.collection
@@ -148,14 +152,16 @@ function ProductContent({
 
             {/* PLACEHOLDER PREVIEW */}
 
-            {preview && (
+            {(preview || !product.images[activeImage]) && (
               <div className="detail-preview-image">
                 <div className="placeholder-frame">
                   <span className="placeholder-symbol">
                     ◇
                   </span>
 
-                  <h3>Your Product Here</h3>
+                  <h3>
+  {preview ? 'Your Product Here' : 'Photography Coming Soon'}
+</h3>
 
                   <span className="placeholder-brand">
                     VIDARA
@@ -347,7 +353,7 @@ function ProductContent({
               rel="noopener noreferrer sponsored"
               className="detail-order"
             >
-              Discover &amp; Order Direct
+              {isAmazon ? 'Discover on Amazon' : 'Discover & Order Direct'}
               <span>↗</span>
             </a>
           )}
@@ -370,15 +376,16 @@ function ProductContent({
           ) : (
             <>
               <p className="detail-order-note">
-                Available directly through {product.manufacturer}.
-                Current pricing, availability and delivery terms
-                are confirmed by the manufacturer.
-              </p>
+  {isAmazon
+    ? 'Available through Amazon. Current pricing, availability and delivery are confirmed by the seller.'
+    : `Available directly through ${product.manufacturer}. Current pricing, availability and delivery terms are confirmed by the manufacturer.`}
+</p>
 
-              <p className="detail-affiliate-note">
-                VIDARA may earn a commission from qualifying
-                purchases made through our links.
-              </p>
+<p className="detail-affiliate-note">
+  {isAmazon
+    ? 'As an Amazon Associate I earn from qualifying purchases.'
+    : 'VIDARA may earn a commission from qualifying purchases made through our links.'}
+</p>
             </>
           )}
 
@@ -443,13 +450,21 @@ function ProductContent({
 
                 <div className="showroom-product-image">
 
-                  {item.images[0] && (
-                    <img
-                      src={item.images[0]}
-                      alt={item.name}
-                      loading="lazy"
-                    />
-                  )}
+                  {item.images[0] ? (
+  <img
+    src={item.images[0]}
+    alt={item.name}
+    loading="lazy"
+  />
+) : (
+  <div className="placeholder-image">
+    <div className="placeholder-frame">
+      <span className="placeholder-symbol">◇</span>
+      <h3>Photography Coming Soon</h3>
+      <span className="placeholder-brand">VIDARA</span>
+    </div>
+  </div>
+)}
 
                 </div>
 

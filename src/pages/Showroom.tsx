@@ -79,13 +79,21 @@ export default function Showroom() {
               >
                 <div className="showroom-product-image">
 
-                  {product.images[0] && (
-                    <img
-                      src={product.images[0]}
-                      alt={product.name}
-                      loading="lazy"
-                    />
-                  )}
+                  {product.images[0] ? (
+  <img
+    src={product.images[0]}
+    alt={product.name}
+    loading="lazy"
+  />
+) : (
+  <div className="placeholder-image">
+    <div className="placeholder-frame">
+      <span className="placeholder-symbol">◇</span>
+      <h3>Photography Coming Soon</h3>
+      <span className="placeholder-brand">VIDARA</span>
+    </div>
+  </div>
+)}
 
                   {product.featured && (
                     <span className="featured-label">

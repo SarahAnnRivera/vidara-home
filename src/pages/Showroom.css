@@ -335,3 +335,9 @@
 .placeholder-product .showroom-product-caption p {
   color: #71675B;
 }
+.showroom-product-image > .placeholder-image {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  box-sizing: border-box;
+}
